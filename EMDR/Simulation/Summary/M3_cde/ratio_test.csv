@@ -1,0 +1,2 @@
+slope_alpha,bootstrap_ci_lower,bootstrap_ci_upper,bootstrap_se,weighted_r_squared,n_bootstrap_valid,bootstrap_unit
+-0.10697433407248545,-0.10979056389556745,-0.1041304251796147,0.0014546716294378216,0.9414707865619053,10000,seed cluster
