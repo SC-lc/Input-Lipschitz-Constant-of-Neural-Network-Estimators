@@ -94,6 +94,22 @@ $$
 These slopes describe trends over the observed sample sizes. Neither the empirical proxy nor the spectral-norm upper bound alone determines the asymptotic growth rate of the exact input Lipschitz constant.
 
 
+## DRRM ablation studies (Case 1)
+
+Under the Case 1 data-generating mechanism, three ablation studies examine how the DRRM results change with training sample size when different aspects of training are held fixed. Section 3.3 of the paper describes the settings for each experiment.
+
+| Script in `DRRM/` | Training settings held fixed across sample sizes |
+| --- | --- |
+| `fixed-batch_size-lr.py` | Batch size of 64 and learning rate of 0.001 |
+| `fixed-epoch.py` | 200 training epochs with early stopping disabled |
+| `fixed-gradient-steps.py` | 5,000 gradient updates with validation every 100 updates |
+
+All three experiments save their results in `DRRM/Ablation/`. The script `visualize-ablation.py` plots training error, test error, and the spectral-norm upper bound on the input Lipschitz constant against training sample size for each experiment.
+
+
 ## Real-world data
 
 For estimators with a `Real-data/` directory, the scripts in that directory cover the real-world data analysis. Refer to those scripts for dataset paths, train-validation-test splits, and experiment settings.
+
+
+
