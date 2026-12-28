@@ -96,7 +96,7 @@ def sample_valid_perturbations(center, n_samples, scale, generator, sampling_sta
 
 
 def estimate_empirical_metrics(model, centers, betas=BETAS, n_trials=1000,
-                               perturb_scales=(0.1,), perturbation_seed=42,
+                               perturb_scales=(0.01,), perturbation_seed=42,
                                device='cpu', sampling_stats=None):
     """Use exactly n_trials accepted points per center for all beta values together."""
     betas = sorted(set(float(beta) for beta in betas))
@@ -160,7 +160,7 @@ def support_box_description():
 
 def run_experiment(n_train, m_train, repeat, net_id=3, betas=BETAS,
                    data_dir=DEFAULT_DATA_DIR, results_dir=DEFAULT_RESULTS_DIR,
-                   test_fraction=0.05, n_trials=1000, perturb_scales=(0.1,),
+                   test_fraction=0.05, n_trials=1000, perturb_scales=(0.01,),
                    base_seed=BASE_SEED, device='cpu'):
     """Load the exact selected state and the exact test CSV recorded during training."""
     configure_determinism(base_seed)
@@ -274,7 +274,7 @@ def main():
     parser.add_argument('--test-fraction', type=float, default=0.05)
     parser.add_argument('--trials', type=int, default=1000,
                         help='Total accepted perturbations per test center across all scales.')
-    parser.add_argument('--scales', type=float, nargs='+', default=[0.1],
+    parser.add_argument('--scales', type=float, nargs='+', default=[0.01],
                         help='Gaussian standard deviations; the total quota is split evenly.')
     parser.add_argument('--base-seed', type=int, default=BASE_SEED)
     parser.add_argument('--device', default='cpu')
