@@ -21,7 +21,7 @@ N_REPEATS = 50
 N_TEST_POINTS = 500
 # Total accepted perturbations per test center, shared across all scales.
 N_PERTURBATIONS = 1000
-EPSILON_SCALES = tuple(float(value) for value in np.logspace(-4, -1, 20))
+EPSILON_SCALES = (0.01,)  # Gaussian proposal standard deviation per coordinate (variance 0.0001).
 MIN_DISTANCE = 1e-10
 
 
