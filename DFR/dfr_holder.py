@@ -20,7 +20,7 @@ MIN_DISTANCE = 1e-8
 
 
 @torch.no_grad()
-def sample_perturbations(center, generator, count=1000, scale=0.1,
+def sample_perturbations(center, generator, count=1000, scale=0.01,
                          proposal_limit=1000000, statistics=None):
     """Draw exactly count accepted continuous probes; keep binary inputs fixed."""
     if count < 1 or scale <= 0 or not math.isfinite(scale) or proposal_limit < count:
@@ -96,7 +96,7 @@ def evaluate_conditional_values_and_jacobians(model, context, index, points,
 
 
 def estimate_holder_metrics(model, inputs, sampling_seed, betas=BETAS, n_points=None,
-                            count=1000, scale=0.1, eval_device='auto', batch_size=64,
+                            count=1000, scale=0.01, eval_device='auto', batch_size=64,
                             proposal_limit=1000000):
     betas = sorted(set(float(beta) for beta in betas))
     if not betas or any(not 0 < beta <= 2 for beta in betas):
@@ -148,7 +148,7 @@ def estimate_holder_metrics(model, inputs, sampling_seed, betas=BETAS, n_points=
 
 
 def run_experiment(n, s, output_dir=BASE_DIR, betas=BETAS, n_points=None, count=1000,
-                   scale=0.1, eval_device='auto', batch_size=64, proposal_limit=1000000):
+                   scale=0.01, eval_device='auto', batch_size=64, proposal_limit=1000000):
     eval_device = resolve_device(eval_device)
     path = checkpoint_path(output_dir, n, s)
     model, checkpoint = load_saved_model(path, eval_device)
@@ -211,7 +211,7 @@ def main():
     parser.add_argument('--n-points', type=int, default=None,
                         help='Number of test centers; default: all. The full context is always retained.')
     parser.add_argument('--trials', type=int, default=1000)
-    parser.add_argument('--scale', type=float, default=0.1)
+    parser.add_argument('--scale', type=float, default=0.01)
     parser.add_argument('--device', default='auto', help='auto prefers CUDA; use cuda, cuda:1, or cpu explicitly.')
     parser.add_argument('--batch-size', type=int, default=64,
                         help='Independent full-context replicas per forward pass, default: 64.')
