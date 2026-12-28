@@ -85,7 +85,7 @@ def values_and_gradients(model, inputs, need_gradient, device, batch_size):
     return torch.cat(values), torch.cat(gradients) if need_gradient else None
 
 
-def estimate_empirical_metrics(model, centers, betas=BETAS, count=1000, scale=0.1,
+def estimate_empirical_metrics(model, centers, betas=BETAS, count=1000, scale=0.01,
                                perturbation_seed=42, device='cuda',
                                batch_size=DEFAULT_BATCH_SIZE,
                                center_batch_size=DEFAULT_CENTER_BATCH_SIZE):
@@ -174,7 +174,7 @@ def estimate_empirical_metrics(model, centers, betas=BETAS, count=1000, scale=0.
 
 
 def run_experiment(n, seed, output_dir=BASE_DIR, betas=BETAS, n_centers=DEFAULT_CENTERS,
-                   count=1000, scale=0.1, device='cuda', batch_size=DEFAULT_BATCH_SIZE,
+                   count=1000, scale=0.01, device='cuda', batch_size=DEFAULT_BATCH_SIZE,
                    center_batch_size=DEFAULT_CENTER_BATCH_SIZE):
     device = evaluation_device(device)
     set_seed(seed)
@@ -257,7 +257,7 @@ def main():
                         help='Number of distinct test centers (default: 500).')
     parser.add_argument('--trials', type=int, default=1000,
                         help='Gaussian perturbations per test center (default: 1000).')
-    parser.add_argument('--scale', type=float, default=0.1,
+    parser.add_argument('--scale', type=float, default=0.01,
                         help='Gaussian standard deviation per coordinate.')
     parser.add_argument('--batch-size', type=int, default=DEFAULT_BATCH_SIZE,
                         help='Maximum points per forward/backward pass (default: 2048).')
