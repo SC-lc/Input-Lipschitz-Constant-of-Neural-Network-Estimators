@@ -16,7 +16,7 @@ MIN_DISTANCE = 1e-8
 
 
 @torch.no_grad()
-def sample_perturbations(center, generator, count=1000, scale=0.1, domain='box',
+def sample_perturbations(center, generator, count=1000, scale=0.01, domain='box',
                          bounds=(-2.5, 2.5), proposal_limit=10000000, statistics=None):
     """Reject invalid whole vectors until exactly count nondegenerate pairs exist."""
     if domain not in ('box', 'unrestricted'):
@@ -73,7 +73,7 @@ def evaluate_values_and_gradients(model, y_fixed, points, need_gradient, batch_s
 
 
 def estimate_holder_metrics(model, inputs, targets, sampling_seed, betas=BETAS, n_points=1000,
-                            count=1000, scale=0.1, domain='box', bounds=(-2.5, 2.5),
+                            count=1000, scale=0.01, domain='box', bounds=(-2.5, 2.5),
                             eval_device='cpu', batch_size=2048, proposal_limit=10000000):
     betas = sorted(set(float(beta) for beta in betas))
     if not betas or any(not 0 < beta <= 2 for beta in betas):
@@ -110,7 +110,7 @@ def estimate_holder_metrics(model, inputs, targets, sampling_seed, betas=BETAS, 
 
 
 def run_experiment(scenario, n, seed, output_dir=BASE_DIR, betas=BETAS, n_points=1000,
-                   count=1000, scale=0.1, domain='box', eval_device=None, batch_size=2048,
+                   count=1000, scale=0.01, domain='box', eval_device=None, batch_size=2048,
                    base_seed=2026, proposal_limit=10000000):
     path = checkpoint_path(output_dir, scenario, n, seed)
     eval_device = eval_device or ('cuda:0' if torch.cuda.is_available() else 'cpu')
@@ -169,7 +169,7 @@ def main():
     parser.add_argument('--beta', type=float, default=None, help='Evaluate only this beta when specified.')
     parser.add_argument('--n-points', type=int, default=1000)
     parser.add_argument('--trials', type=int, default=1000)
-    parser.add_argument('--scale', type=float, default=0.1)
+    parser.add_argument('--scale', type=float, default=0.01)
     parser.add_argument('--domain', choices=['box', 'unrestricted'], default='box')
     parser.add_argument('--device', default=None)
     parser.add_argument('--batch-size', type=int, default=2048)
