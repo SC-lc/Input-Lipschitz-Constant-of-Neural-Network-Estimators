@@ -48,7 +48,7 @@ for j, beta in enumerate(beta_vector):
                 data = pd.read_csv(file_path, header=None)
 
                 if len(data.columns) >= 4:
-                    value = data.iloc[0, 2]  
+                    value = data.iloc[0, 3]  
                     results.append(value)
                     successful_reads += 1
                 else:
