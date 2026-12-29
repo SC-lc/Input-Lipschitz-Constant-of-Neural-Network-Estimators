@@ -41,7 +41,7 @@ NET_ID = 3
 MODEL_CONFIG = dict(input_dim=len(FEATURE_COLUMNS), hidden_width=400, output_dim=1, depth=5)
 TEST_FRACTION = 0.05
 N_TRIALS = 1000
-PERTURB_SCALE = 0.1
+PERTURB_SCALE = 0.01
 BASE_SEED = 42
 MIN_DISTANCE = 1e-10
 
