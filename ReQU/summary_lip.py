@@ -35,9 +35,7 @@ def aggregate_experiment_results() -> None:
                     print(f"Warning: empty file: {file_path}")
                     continue
 
-                # The empirical input-smoothness proxy is stored
-                # in the first row and second column.
-                value = float(df.iloc[0, 2])
+                value = float(df.iloc[0, 3])
 
                 if np.isfinite(value) and value > 0:
                     replicate_records.append(
