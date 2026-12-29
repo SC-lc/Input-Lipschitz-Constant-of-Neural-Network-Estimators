@@ -277,7 +277,7 @@ def main():
     parser.add_argument('--scales', type=float, nargs='+', default=[0.01],
                         help='Gaussian standard deviations; the total quota is split evenly.')
     parser.add_argument('--base-seed', type=int, default=BASE_SEED)
-    parser.add_argument('--device', default='cpu')
+    parser.add_argument('--device', default='auto')
     args = parser.parse_args()
     if any(beta > 1 for beta in args.betas):
         print('For beta > 1, results are sampled gradient diagnostics; '
