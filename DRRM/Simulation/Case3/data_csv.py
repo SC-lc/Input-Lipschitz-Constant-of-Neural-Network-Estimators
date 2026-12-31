@@ -11,7 +11,7 @@ import os
 
 def mean_fun1(x, a = 0.3, b = 1.6):
     """
-    Calculate the true mean function in Case 1. 
+    Calculate the true mean function in Case 3. 
 
     Parameters:
     x: observation points
