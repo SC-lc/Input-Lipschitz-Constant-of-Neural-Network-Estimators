@@ -541,7 +541,7 @@ def bootstrap_seed_curves_numpy(
 def one_sided_centered_bootstrap_test(
     slope_hat: float,
     bootstrap_slopes: np.ndarray,
-    null_slope: float = 0.5,
+    null_slope: float = 0.0,
     significance_level: float = 0.05,
 ) -> dict[str, float | bool | str]:
     """
@@ -642,7 +642,7 @@ def monte_carlo_bootstrap_slope_numpy(
     n_bootstrap: int = 10_000,
     random_seed: int = 2026,
     batch_size: int = 1_000,
-    null_slope: float = 0.5,
+    null_slope: float = 0.0,
     significance_level: float = 0.05,
 ) -> pd.DataFrame:
     """
@@ -740,7 +740,7 @@ if __name__ == "__main__":
         n_bootstrap=10_000,
         random_seed=2026,
         batch_size=1_000,
-        null_slope=0.5,
+        null_slope=0.0,
         significance_level=0.05,
     )
 
